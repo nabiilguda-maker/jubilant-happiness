@@ -7,6 +7,7 @@
     <link rel="apple-touch-icon" href="./icon-gp.png?v=6">
     <meta name="theme-color" content="#1e3a8a">
     <title>نظام تسجيل اليوميات والسُلف</title>
+    <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
     <style>
         :root {
             --primary: #1e3a8a;
@@ -246,6 +247,12 @@
 
         .positive { color: var(--success); font-weight: bold; }
         .negative { color: var(--danger); font-weight: bold; }
+
+        .capture-box {
+            background: var(--bg);
+            padding: 12px;
+            border-radius: 8px;
+        }
     </style>
 </head>
 <body>
@@ -287,42 +294,44 @@
     <div class="container">
         <!-- 1. ملخص حسابات العمال -->
         <div id="summary" class="section active">
-            <div class="stats-grid">
-                <div class="stat-card">
-                    <h3>إجمالي المستحق للعمال</h3>
-                    <p id="totalEarned">0 ج.م</p>
+            <div id="summaryCaptureArea" class="capture-box">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3>إجمالي المستحق للعمال</h3>
+                        <p id="totalEarned">0 ج.م</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>إجمالي السُلف المنصرفة</h3>
+                        <p id="totalAdvances">0 ج.م</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>الصافي المتبقي للعمال</h3>
+                        <p id="totalNet">0 ج.م</p>
+                    </div>
                 </div>
-                <div class="stat-card">
-                    <h3>إجمالي السُلف المنصرفة</h3>
-                    <p id="totalAdvances">0 ج.م</p>
-                </div>
-                <div class="stat-card">
-                    <h3>الصافي المتبقي للعمال</h3>
-                    <p id="totalNet">0 ج.م</p>
-                </div>
-            </div>
 
-            <div class="card">
-                <div class="card-header">
-                    <h2>كشف حساب العمال (اضغط على اسم العامل لفتح صفحته)</h2>
-                    <button class="btn btn-success" onclick="exportWagesCSV('summary')">تصدير Excel (CSV)</button>
-                </div>
-                <div class="table-responsive">
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>اسم العامل</th>
-                                <th>سعر اليومية</th>
-                                <th>سعر السهرة</th>
-                                <th>أيام الحضور</th>
-                                <th>عدد السهرات</th>
-                                <th>إجمالي المستحق</th>
-                                <th>إجمالي السُلف</th>
-                                <th>الصافي المتبقي</th>
-                            </tr>
-                        </thead>
-                        <tbody id="summaryBody"></tbody>
-                    </table>
+                <div class="card" style="margin-bottom: 0;">
+                    <div class="card-header">
+                        <h2>كشف حساب العمال (اضغط على اسم العامل لفتح صفحته)</h2>
+                        <button type="button" class="btn btn-success" onclick="saveElementAsImage('summaryCaptureArea', `كشف_حساب_العمال_${today}.png`)">حفظ كصورة</button>
+                    </div>
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>اسم العامل</th>
+                                    <th>سعر اليومية</th>
+                                    <th>سعر السهرة</th>
+                                    <th>أيام الحضور</th>
+                                    <th>عدد السهرات</th>
+                                    <th>إجمالي المستحق</th>
+                                    <th>إجمالي السُلف</th>
+                                    <th>الصافي المتبقي</th>
+                                </tr>
+                            </thead>
+                            <tbody id="summaryBody"></tbody>
+                        </table>
+                    </div>
                 </div>
             </div>
         </div>
@@ -360,25 +369,27 @@
                 </form>
             </div>
 
-            <div class="card">
-                <div class="card-header">
-                    <h2>سجل الحضور واليوميات والسهرات</h2>
-                    <button class="btn btn-success" onclick="exportWagesCSV('attendance')">تصدير Excel (CSV)</button>
-                </div>
-                <div class="table-responsive">
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>التاريخ</th>
-                                <th>العامل</th>
-                                <th>يومية</th>
-                                <th>قيمة المستحق</th>
-                                <th>ملاحظة</th>
-                                <th>إجراء</th>
-                            </tr>
-                        </thead>
-                        <tbody id="attendanceBody"></tbody>
-                    </table>
+            <div id="attendanceCaptureArea" class="capture-box">
+                <div class="card" style="margin-bottom: 0;">
+                    <div class="card-header">
+                        <h2>سجل الحضور واليوميات والسهرات</h2>
+                        <button type="button" class="btn btn-success" onclick="saveElementAsImage('attendanceCaptureArea', `سجل_اليوميات_${today}.png`)">حفظ كصورة</button>
+                    </div>
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>التاريخ</th>
+                                    <th>العامل</th>
+                                    <th>يومية</th>
+                                    <th>قيمة المستحق</th>
+                                    <th>ملاحظة</th>
+                                    <th>إجراء</th>
+                                </tr>
+                            </thead>
+                            <tbody id="attendanceBody"></tbody>
+                        </table>
+                    </div>
                 </div>
             </div>
         </div>
@@ -410,24 +421,26 @@
                 </form>
             </div>
 
-            <div class="card">
-                <div class="card-header">
-                    <h2>سجل السُلف</h2>
-                    <button class="btn btn-success" onclick="exportWagesCSV('advances')">تصدير Excel (CSV)</button>
-                </div>
-                <div class="table-responsive">
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>التاريخ</th>
-                                <th>العامل</th>
-                                <th>المبلغ</th>
-                                <th>ملاحظة</th>
-                                <th>إجراء</th>
-                            </tr>
-                        </thead>
-                        <tbody id="advancesBody"></tbody>
-                    </table>
+            <div id="advancesCaptureArea" class="capture-box">
+                <div class="card" style="margin-bottom: 0;">
+                    <div class="card-header">
+                        <h2>سجل السُلف</h2>
+                        <button type="button" class="btn btn-success" onclick="saveElementAsImage('advancesCaptureArea', `سجل_السلف_${today}.png`)">حفظ كصورة</button>
+                    </div>
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>التاريخ</th>
+                                    <th>العامل</th>
+                                    <th>المبلغ</th>
+                                    <th>ملاحظة</th>
+                                    <th>إجراء</th>
+                                </tr>
+                            </thead>
+                            <tbody id="advancesBody"></tbody>
+                        </table>
+                    </div>
                 </div>
             </div>
         </div>
@@ -478,72 +491,79 @@
             <div class="card">
                 <div class="card-header">
                     <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
-                        <h2 id="profileTitle" style="margin: 0;">صفحة العامل</h2>
+                        <h2 id="profileHeaderTitle" style="margin: 0;">صفحة العامل</h2>
                         <select id="profileWorkerSelect" onchange="selectWorkerProfile(this.value)" style="min-width: 180px;"></select>
                     </div>
                     <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-                        <button class="btn btn-success" onclick="exportSingleWorkerCSV()">تصدير كشف العامل (CSV)</button>
-                        <button class="btn btn-secondary" onclick="showSection('summary', document.getElementById('nav-summary'))">العودة لحسابات العمال</button>
+                        <button type="button" class="btn btn-success" onclick="saveSingleWorkerImage()">حفظ صفحة العامل كصورة</button>
+                        <button type="button" class="btn btn-secondary" onclick="showSection('summary', document.getElementById('nav-summary'))">العودة لحسابات العمال</button>
                     </div>
                 </div>
                 <p id="profileRatesInfo" style="color: var(--muted); font-size: 0.95rem;"></p>
             </div>
 
-            <div class="stats-grid">
-                <div class="stat-card">
-                    <h3>أيام الحضور</h3>
-                    <p id="pDays">0 يوم</p>
+            <div id="workerProfileCaptureArea" class="capture-box">
+                <div class="card">
+                    <h2 id="captureWorkerTitle" style="margin-bottom: 4px;">كشف حساب العامل</h2>
+                    <p id="captureWorkerSubtitle" style="color: var(--muted); font-size: 0.9rem;"></p>
                 </div>
-                <div class="stat-card">
-                    <h3>عدد السهرات</h3>
-                    <p id="pNights">0 سهرة</p>
-                </div>
-                <div class="stat-card">
-                    <h3>إجمالي المستحق</h3>
-                    <p id="pEarned">0 ج.م</p>
-                </div>
-                <div class="stat-card">
-                    <h3>إجمالي السُلف</h3>
-                    <p id="pAdvances">0 ج.م</p>
-                </div>
-                <div class="stat-card">
-                    <h3>الصافي المتبقي</h3>
-                    <p id="pNet">0 ج.م</p>
-                </div>
-            </div>
 
-            <div class="card">
-                <h2>سجل يوميات وسهرات العامل</h2>
-                <div class="table-responsive">
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>التاريخ</th>
-                                <th>يومية</th>
-                                <th>قيمة المستحق</th>
-                                <th>ملاحظة</th>
-                                <th>إجراء</th>
-                            </tr>
-                        </thead>
-                        <tbody id="pAttendanceBody"></tbody>
-                    </table>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3>أيام الحضور</h3>
+                        <p id="pDays">0 يوم</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>عدد السهرات</h3>
+                        <p id="pNights">0 سهرة</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>إجمالي المستحق</h3>
+                        <p id="pEarned">0 ج.م</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>إجمالي السُلف</h3>
+                        <p id="pAdvances">0 ج.م</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>الصافي المتبقي</h3>
+                        <p id="pNet">0 ج.م</p>
+                    </div>
                 </div>
-            </div>
 
-            <div class="card">
-                <h2>سجل سُلف العامل</h2>
-                <div class="table-responsive">
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>التاريخ</th>
-                                <th>المبلغ</th>
-                                <th>ملاحظة</th>
-                                <th>إجراء</th>
-                            </tr>
-                        </thead>
-                        <tbody id="pAdvancesBody"></tbody>
-                    </table>
+                <div class="card">
+                    <h2>سجل يوميات وسهرات العامل</h2>
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>التاريخ</th>
+                                    <th>يومية</th>
+                                    <th>قيمة المستحق</th>
+                                    <th>ملاحظة</th>
+                                    <th>إجراء</th>
+                                </tr>
+                            </thead>
+                            <tbody id="pAttendanceBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="card" style="margin-bottom: 0;">
+                    <h2>سجل سُلف العامل</h2>
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>التاريخ</th>
+                                    <th>المبلغ</th>
+                                    <th>ملاحظة</th>
+                                    <th>إجراء</th>
+                                </tr>
+                            </thead>
+                            <tbody id="pAdvancesBody"></tbody>
+                        </table>
+                    </div>
                 </div>
             </div>
         </div>
@@ -852,8 +872,10 @@
             const advBody = document.getElementById('pAdvancesBody');
 
             if (!w) {
-                document.getElementById('profileTitle').innerText = 'صفحة العامل';
+                document.getElementById('profileHeaderTitle').innerText = 'صفحة العامل';
                 document.getElementById('profileRatesInfo').innerText = 'لا يوجد عامل محدد حالياً.';
+                document.getElementById('captureWorkerTitle').innerText = 'كشف حساب العامل';
+                document.getElementById('captureWorkerSubtitle').innerText = '';
                 document.getElementById('pDays').innerText = '0 يوم';
                 document.getElementById('pNights').innerText = '0 سهرة';
                 document.getElementById('pEarned').innerText = '0 ج.م';
@@ -865,8 +887,11 @@
             }
 
             const nw = parseFloat(w.nightWage) || 0;
-            document.getElementById('profileTitle').innerText = `صفحة العامل: ${w.name}`;
-            document.getElementById('profileRatesInfo').innerText = `سعر اليومية: ${w.wage.toLocaleString()} ج.م  |  سعر السهرة: ${nw.toLocaleString()} ج.م`;
+            const ratesText = `سعر اليومية: ${w.wage.toLocaleString()} ج.م  |  سعر السهرة: ${nw.toLocaleString()} ج.م  |  تاريخ الكشف: ${today}`;
+            document.getElementById('profileHeaderTitle').innerText = `صفحة العامل: ${w.name}`;
+            document.getElementById('profileRatesInfo').innerText = ratesText;
+            document.getElementById('captureWorkerTitle').innerText = `كشف حساب العامل: ${w.name}`;
+            document.getElementById('captureWorkerSubtitle').innerText = ratesText;
 
             const wAtt = attendance.filter(a => Number(a.workerId) === Number(w.id));
             const wAdv = advances.filter(adv => Number(adv.workerId) === Number(w.id));
@@ -975,96 +1000,44 @@
             document.getElementById('totalNet').innerText = grandNet.toLocaleString() + ' ج.م';
         }
 
-        // --- تصدير Excel (CSV) ---
-        function downloadCSV(rows, filename) {
-            const csvContent = '\uFEFF' + rows.map(r => r.map(cell => `"${String(cell).replace(/"/g, '""')}"`).join(',')).join('\n');
-            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
-            const link = document.createElement('a');
-            link.href = URL.createObjectURL(blob);
-            link.download = filename;
-            link.click();
-        }
-
-        function exportWagesCSV(type) {
-            let rows = [];
-            let filename = '';
-
-            if (type === 'summary') {
-                rows.push(['اسم العامل', 'سعر اليومية (ج.م)', 'سعر السهرة (ج.م)', 'أيام الحضور', 'عدد السهرات', 'إجمالي المستحق (ج.م)', 'إجمالي السلف (ج.م)', 'الصافي المتبقي (ج.م)']);
-                workers.forEach(w => {
-                    const nw = parseFloat(w.nightWage) || 0;
-                    const wAtt = attendance.filter(a => Number(a.workerId) === Number(w.id));
-                    const daysCount = wAtt.reduce((sum, a) => sum + getDayFactor(a.status), 0);
-                    const nightsCount = wAtt.reduce((sum, a) => sum + getNightCount(a.status), 0);
-                    const earned = wAtt.reduce((sum, a) => sum + calcEntryAmount(w, a.status), 0);
-                    const advTotal = advances.filter(adv => Number(adv.workerId) === Number(w.id)).reduce((sum, adv) => sum + adv.amount, 0);
-                    const net = earned - advTotal;
-                    rows.push([w.name, w.wage, nw, daysCount, nightsCount, earned, advTotal, net]);
-                });
-                filename = `كشف_حساب_العمال_${today}.csv`;
-            } else if (type === 'attendance') {
-                rows.push(['التاريخ', 'العامل', 'يومية', 'قيمة المستحق (ج.م)', 'ملاحظة']);
-                attendance.forEach(a => {
-                    const w = getWorker(a.workerId);
-                    const wName = w ? w.name : 'عامل محذوف';
-                    const amount = calcEntryAmount(w, a.status);
-                    rows.push([a.date, wName, getStatusText(a.status), amount, a.note || '']);
-                });
-                filename = `سجل_اليوميات_والسهرات_${today}.csv`;
-            } else if (type === 'advances') {
-                rows.push(['التاريخ', 'العامل', 'المبلغ (ج.م)', 'ملاحظة']);
-                advances.forEach(adv => {
-                    const w = getWorker(adv.workerId);
-                    const wName = w ? w.name : 'عامل محذوف';
-                    rows.push([adv.date, wName, adv.amount, adv.note || '']);
-                });
-                filename = `سجل_السلف_${today}.csv`;
+        // --- حفظ كصورة (PNG) ---
+        async function saveElementAsImage(elementId, filename) {
+            const el = document.getElementById(elementId);
+            if (!el || typeof html2canvas !== 'function') {
+                alert('تعذر تجهيز الصورة حالياً، تأكد من الاتصال بالإنترنت لتحميل مكتبة الصور.');
+                return;
             }
 
-            downloadCSV(rows, filename);
+            const hiddenBtns = el.querySelectorAll('button');
+            const prevDisplays = [];
+            hiddenBtns.forEach(btn => {
+                prevDisplays.push(btn.style.display);
+                btn.style.display = 'none';
+            });
+
+            try {
+                const canvas = await html2canvas(el, {
+                    scale: 2,
+                    useCORS: true,
+                    backgroundColor: '#f1f5f9'
+                });
+                const link = document.createElement('a');
+                link.download = filename;
+                link.href = canvas.toDataURL('image/png');
+                link.click();
+            } catch (err) {
+                alert('حدث خطأ أثناء حفظ الصورة، حاول مرة أخرى.');
+            } finally {
+                hiddenBtns.forEach((btn, idx) => {
+                    btn.style.display = prevDisplays[idx];
+                });
+            }
         }
 
-        function exportSingleWorkerCSV() {
+        function saveSingleWorkerImage() {
             const w = getWorker(selectedWorkerId);
-            if (!w) return;
-
-            const nw = parseFloat(w.nightWage) || 0;
-            const wAtt = attendance.filter(a => Number(a.workerId) === Number(w.id));
-            const wAdv = advances.filter(adv => Number(adv.workerId) === Number(w.id));
-
-            const daysCount = wAtt.reduce((sum, a) => sum + getDayFactor(a.status), 0);
-            const nightsCount = wAtt.reduce((sum, a) => sum + getNightCount(a.status), 0);
-            const earned = wAtt.reduce((sum, a) => sum + calcEntryAmount(w, a.status), 0);
-            const advTotal = wAdv.reduce((sum, adv) => sum + adv.amount, 0);
-            const net = earned - advTotal;
-
-            const rows = [
-                ['اسم العامل', w.name],
-                ['سعر اليومية (ج.م)', w.wage],
-                ['سعر السهرة (ج.م)', nw],
-                ['أيام الحضور', daysCount],
-                ['عدد السهرات', nightsCount],
-                ['إجمالي المستحق (ج.م)', earned],
-                ['إجمالي السلف (ج.م)', advTotal],
-                ['الصافي المتبقي (ج.م)', net],
-                [],
-                ['سجل اليوميات والسهرات'],
-                ['التاريخ', 'يومية', 'قيمة المستحق (ج.م)', 'ملاحظة']
-            ];
-
-            wAtt.forEach(a => {
-                rows.push([a.date, getStatusText(a.status), calcEntryAmount(w, a.status), a.note || '']);
-            });
-
-            rows.push([]);
-            rows.push(['سجل السلف']);
-            rows.push(['التاريخ', 'المبلغ (ج.م)', 'ملاحظة']);
-
-            wAdv.forEach(adv => {
-                rows.push([adv.date, adv.amount, adv.note || '']);
-            });
-
-            downloadCSV(rows, `كشف_${w.name}_${today}.csv`);
+            const safeName = w ? w.name.replace(/\s+/g, '_') : 'عامل';
+            saveElementAsImage('workerProfileCaptureArea', `كشف_${safeName}_${today}.png`);
         }
 
         function refreshAll() {
