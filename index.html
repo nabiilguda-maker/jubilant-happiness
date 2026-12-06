@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" type="image/png" sizes="192x192" href="./icon-gp.png?v=6">
     <link rel="apple-touch-icon" href="./icon-gp.png?v=6">
-    <meta name="theme-color" content="#0d1b2a">
+    <meta name="theme-color" content="#1e3a8a">
     <title>نظام تسجيل اليوميات والسُلف</title>
     <style>
         :root {
@@ -84,7 +84,7 @@
 
         .stats-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
             gap: 14px;
             margin-bottom: 20px;
         }
@@ -180,6 +180,10 @@
             opacity: 0.92;
         }
 
+        .btn-secondary {
+            background-color: #475569;
+        }
+
         .btn-success {
             background-color: var(--success);
         }
@@ -188,6 +192,21 @@
             background-color: var(--danger);
             padding: 5px 10px;
             font-size: 0.8rem;
+        }
+
+        .worker-link-btn {
+            background: transparent;
+            border: none;
+            color: var(--primary);
+            font-weight: bold;
+            font-size: 0.98rem;
+            cursor: pointer;
+            text-decoration: underline;
+            padding: 0;
+        }
+
+        .worker-link-btn:hover {
+            color: var(--primary-light);
         }
 
         .table-responsive {
@@ -239,13 +258,14 @@
     </header>
 
     <nav>
-        <button class="active" onclick="showSection('summary', this)">حسابات العمال</button>
-        <button onclick="showSection('attendance', this)">الحضور واليومية</button>
-        <button onclick="showSection('advances', this)">السُلف</button>
-        <button onclick="showSection('workers', this)">العمال والأسعار</button>
+        <button id="nav-summary" class="active" onclick="showSection('summary', this)">حسابات العمال</button>
+        <button id="nav-attendance" onclick="showSection('attendance', this)">الحضور واليومية</button>
+        <button id="nav-advances" onclick="showSection('advances', this)">السُلف</button>
+        <button id="nav-workers" onclick="showSection('workers', this)">العمال والأسعار</button>
+        <button id="nav-workerProfile" onclick="openFirstWorkerProfile()">صفحة عامل</button>
     </nav>
 
-    <div id="worker-search-bar" style="max-width: 1100px; margin: 14px auto 0; padding: 0 16px;">
+    <div id="worker-search-bar" style="max-width: 1150px; margin: 14px auto 0; padding: 0 15px;">
         <div style="display: flex; gap: 8px; align-items: center; background: #fff; padding: 10px 14px; border-radius: 8px; box-shadow: 0 2px 6px rgba(0,0,0,0.06); border: 1px solid #e2e8f0;">
             <input
                 type="text"
@@ -284,7 +304,7 @@
 
             <div class="card">
                 <div class="card-header">
-                    <h2>كشف حساب العمال</h2>
+                    <h2>كشف حساب العمال (اضغط على اسم العامل لفتح صفحته)</h2>
                     <button class="btn btn-success" onclick="exportWagesCSV('summary')">تصدير Excel (CSV)</button>
                 </div>
                 <div class="table-responsive">
@@ -452,12 +472,88 @@
                 </div>
             </div>
         </div>
+
+        <!-- 5. صفحة خاصة بكل عامل -->
+        <div id="workerProfile" class="section">
+            <div class="card">
+                <div class="card-header">
+                    <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+                        <h2 id="profileTitle" style="margin: 0;">صفحة العامل</h2>
+                        <select id="profileWorkerSelect" onchange="selectWorkerProfile(this.value)" style="min-width: 180px;"></select>
+                    </div>
+                    <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                        <button class="btn btn-success" onclick="exportSingleWorkerCSV()">تصدير كشف العامل (CSV)</button>
+                        <button class="btn btn-secondary" onclick="showSection('summary', document.getElementById('nav-summary'))">العودة لحسابات العمال</button>
+                    </div>
+                </div>
+                <p id="profileRatesInfo" style="color: var(--muted); font-size: 0.95rem;"></p>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3>أيام الحضور</h3>
+                    <p id="pDays">0 يوم</p>
+                </div>
+                <div class="stat-card">
+                    <h3>عدد السهرات</h3>
+                    <p id="pNights">0 سهرة</p>
+                </div>
+                <div class="stat-card">
+                    <h3>إجمالي المستحق</h3>
+                    <p id="pEarned">0 ج.م</p>
+                </div>
+                <div class="stat-card">
+                    <h3>إجمالي السُلف</h3>
+                    <p id="pAdvances">0 ج.م</p>
+                </div>
+                <div class="stat-card">
+                    <h3>الصافي المتبقي</h3>
+                    <p id="pNet">0 ج.م</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>سجل يوميات وسهرات العامل</h2>
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>التاريخ</th>
+                                <th>يومية</th>
+                                <th>قيمة المستحق</th>
+                                <th>ملاحظة</th>
+                                <th>إجراء</th>
+                            </tr>
+                        </thead>
+                        <tbody id="pAttendanceBody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>سجل سُلف العامل</h2>
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>التاريخ</th>
+                                <th>المبلغ</th>
+                                <th>ملاحظة</th>
+                                <th>إجراء</th>
+                            </tr>
+                        </thead>
+                        <tbody id="pAdvancesBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
     </div>
 
     <script>
         let workers = JSON.parse(localStorage.getItem('wages_workers')) || [];
         let attendance = JSON.parse(localStorage.getItem('wages_attendance')) || [];
         let advances = JSON.parse(localStorage.getItem('wages_advances')) || [];
+        let selectedWorkerId = null;
 
         const today = new Date().toISOString().split('T')[0];
         document.getElementById('attDate').value = today;
@@ -467,7 +563,7 @@
             document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
             document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
             document.getElementById(id).classList.add('active');
-            btn.classList.add('active');
+            if (btn) btn.classList.add('active');
             refreshAll();
         }
 
@@ -479,7 +575,7 @@
         }
 
         function getWorker(id) {
-            return workers.find(w => w.id === id);
+            return workers.find(w => Number(w.id) === Number(id));
         }
 
         function getDayFactor(status) {
@@ -508,6 +604,27 @@
             return 'غائب';
         }
 
+        function openWorkerProfile(id) {
+            selectedWorkerId = Number(id);
+            showSection('workerProfile', document.getElementById('nav-workerProfile'));
+        }
+
+        function openFirstWorkerProfile() {
+            if (workers.length === 0) {
+                alert('أضف عاملاً أولاً من تبويب "العمال والأسعار".');
+                return;
+            }
+            if (!selectedWorkerId || !getWorker(selectedWorkerId)) {
+                selectedWorkerId = workers[0].id;
+            }
+            showSection('workerProfile', document.getElementById('nav-workerProfile'));
+        }
+
+        function selectWorkerProfile(id) {
+            selectedWorkerId = Number(id);
+            renderWorkerProfile();
+        }
+
         // --- العمال ---
         function addWorker(e) {
             e.preventDefault();
@@ -516,12 +633,14 @@
             const nightWage = parseFloat(document.getElementById('wNightWage').value) || 0;
             if (!name || isNaN(wage)) return;
 
-            workers.push({
+            const newWorker = {
                 id: Date.now(),
                 name,
                 wage,
                 nightWage
-            });
+            };
+            workers.push(newWorker);
+            if (!selectedWorkerId) selectedWorkerId = newWorker.id;
             saveAll();
             e.target.reset();
             document.getElementById('wNightWage').value = 0;
@@ -538,9 +657,12 @@
         }
 
         function deleteWorker(id) {
-            workers = workers.filter(w => w.id !== id);
-            attendance = attendance.filter(a => a.workerId !== id);
-            advances = advances.filter(adv => adv.workerId !== id);
+            workers = workers.filter(w => Number(w.id) !== Number(id));
+            attendance = attendance.filter(a => Number(a.workerId) !== Number(id));
+            advances = advances.filter(adv => Number(adv.workerId) !== Number(id));
+            if (Number(selectedWorkerId) === Number(id)) {
+                selectedWorkerId = workers.length > 0 ? workers[0].id : null;
+            }
             saveAll();
         }
 
@@ -561,6 +683,24 @@
                     }
                 }
             });
+
+            const profileSelect = document.getElementById('profileWorkerSelect');
+            if (profileSelect) {
+                profileSelect.innerHTML = '';
+                if (workers.length === 0) {
+                    profileSelect.innerHTML = '<option value="">لا يوجد عمال</option>';
+                } else {
+                    workers.forEach(w => {
+                        profileSelect.innerHTML += `<option value="${w.id}">${w.name}</option>`;
+                    });
+                    if (selectedWorkerId && getWorker(selectedWorkerId)) {
+                        profileSelect.value = selectedWorkerId;
+                    } else {
+                        selectedWorkerId = workers[0].id;
+                        profileSelect.value = selectedWorkerId;
+                    }
+                }
+            }
         }
 
         function renderWorkers() {
@@ -574,7 +714,7 @@
                 const nw = parseFloat(w.nightWage) || 0;
                 tbody.innerHTML += `
                     <tr>
-                        <td><strong>${w.name}</strong></td>
+                        <td><button type="button" class="worker-link-btn" onclick="openWorkerProfile(${w.id})">${w.name}</button></td>
                         <td>
                             <input type="number" min="0" step="any" value="${w.wage}"
                                 onchange="updateWorkerRates(${w.id}, 'wage', this.value)" style="width:110px;"> ج.م
@@ -640,7 +780,7 @@
                 tbody.innerHTML += `
                     <tr>
                         <td>${a.date}</td>
-                        <td>${wName}</td>
+                        <td>${w ? `<button type="button" class="worker-link-btn" onclick="openWorkerProfile(${w.id})">${wName}</button>` : wName}</td>
                         <td><span class="badge ${badgeClass}">${getStatusText(a.status)}</span></td>
                         <td>${amount.toLocaleString()} ج.م</td>
                         <td>${a.note || '-'}</td>
@@ -696,13 +836,95 @@
                 tbody.innerHTML += `
                     <tr>
                         <td>${adv.date}</td>
-                        <td>${wName}</td>
+                        <td>${w ? `<button type="button" class="worker-link-btn" onclick="openWorkerProfile(${w.id})">${wName}</button>` : wName}</td>
                         <td>${adv.amount.toLocaleString()} ج.م</td>
                         <td>${adv.note || '-'}</td>
                         <td><button class="btn btn-danger" onclick="deleteAdvance(${adv.id})">حذف</button></td>
                     </tr>
                 `;
             });
+        }
+
+        // --- صفحة العامل الخاصة ---
+        function renderWorkerProfile() {
+            const w = getWorker(selectedWorkerId);
+            const attBody = document.getElementById('pAttendanceBody');
+            const advBody = document.getElementById('pAdvancesBody');
+
+            if (!w) {
+                document.getElementById('profileTitle').innerText = 'صفحة العامل';
+                document.getElementById('profileRatesInfo').innerText = 'لا يوجد عامل محدد حالياً.';
+                document.getElementById('pDays').innerText = '0 يوم';
+                document.getElementById('pNights').innerText = '0 سهرة';
+                document.getElementById('pEarned').innerText = '0 ج.م';
+                document.getElementById('pAdvances').innerText = '0 ج.م';
+                document.getElementById('pNet').innerText = '0 ج.م';
+                attBody.innerHTML = '<tr><td colspan="5" style="text-align:center;">لا توجد بيانات</td></tr>';
+                advBody.innerHTML = '<tr><td colspan="4" style="text-align:center;">لا توجد بيانات</td></tr>';
+                return;
+            }
+
+            const nw = parseFloat(w.nightWage) || 0;
+            document.getElementById('profileTitle').innerText = `صفحة العامل: ${w.name}`;
+            document.getElementById('profileRatesInfo').innerText = `سعر اليومية: ${w.wage.toLocaleString()} ج.م  |  سعر السهرة: ${nw.toLocaleString()} ج.م`;
+
+            const wAtt = attendance.filter(a => Number(a.workerId) === Number(w.id));
+            const wAdv = advances.filter(adv => Number(adv.workerId) === Number(w.id));
+
+            const daysCount = wAtt.reduce((sum, a) => sum + getDayFactor(a.status), 0);
+            const nightsCount = wAtt.reduce((sum, a) => sum + getNightCount(a.status), 0);
+            const earned = wAtt.reduce((sum, a) => sum + calcEntryAmount(w, a.status), 0);
+            const advTotal = wAdv.reduce((sum, adv) => sum + adv.amount, 0);
+            const net = earned - advTotal;
+
+            document.getElementById('pDays').innerText = `${daysCount} يوم`;
+            document.getElementById('pNights').innerText = `${nightsCount} سهرة`;
+            document.getElementById('pEarned').innerText = `${earned.toLocaleString()} ج.م`;
+            document.getElementById('pAdvances').innerText = `${advTotal.toLocaleString()} ج.م`;
+
+            const pNetEl = document.getElementById('pNet');
+            pNetEl.innerText = `${net.toLocaleString()} ج.م`;
+            pNetEl.style.color = net >= 0 ? 'var(--success)' : 'var(--danger)';
+
+            attBody.innerHTML = '';
+            if (wAtt.length === 0) {
+                attBody.innerHTML = '<tr><td colspan="5" style="text-align:center;">لا توجد يوميات أو سهرات مسجلة لهذا العامل</td></tr>';
+            } else {
+                wAtt.forEach(a => {
+                    const amount = calcEntryAmount(w, a.status);
+                    let badgeClass = 'badge-absent';
+                    if (a.status === 'present') badgeClass = 'badge-present';
+                    else if (a.status === 'half') badgeClass = 'badge-half';
+                    else if (a.status === 'night') badgeClass = 'badge-night';
+                    else if (a.status === 'full_night') badgeClass = 'badge-extra';
+
+                    attBody.innerHTML += `
+                        <tr>
+                            <td>${a.date}</td>
+                            <td><span class="badge ${badgeClass}">${getStatusText(a.status)}</span></td>
+                            <td>${amount.toLocaleString()} ج.م</td>
+                            <td>${a.note || '-'}</td>
+                            <td><button class="btn btn-danger" onclick="deleteAttendance(${a.id})">حذف</button></td>
+                        </tr>
+                    `;
+                });
+            }
+
+            advBody.innerHTML = '';
+            if (wAdv.length === 0) {
+                advBody.innerHTML = '<tr><td colspan="4" style="text-align:center;">لا توجد سُلف مسجلة لهذا العامل</td></tr>';
+            } else {
+                wAdv.forEach(adv => {
+                    advBody.innerHTML += `
+                        <tr>
+                            <td>${adv.date}</td>
+                            <td>${adv.amount.toLocaleString()} ج.م</td>
+                            <td>${adv.note || '-'}</td>
+                            <td><button class="btn btn-danger" onclick="deleteAdvance(${adv.id})">حذف</button></td>
+                        </tr>
+                    `;
+                });
+            }
         }
 
         // --- الملخص والحسابات ---
@@ -718,12 +940,12 @@
             } else {
                 workers.forEach(w => {
                     const nw = parseFloat(w.nightWage) || 0;
-                    const wAtt = attendance.filter(a => a.workerId === w.id);
+                    const wAtt = attendance.filter(a => Number(a.workerId) === Number(w.id));
                     const daysCount = wAtt.reduce((sum, a) => sum + getDayFactor(a.status), 0);
                     const nightsCount = wAtt.reduce((sum, a) => sum + getNightCount(a.status), 0);
                     const earned = wAtt.reduce((sum, a) => sum + calcEntryAmount(w, a.status), 0);
 
-                    const wAdv = advances.filter(adv => adv.workerId === w.id);
+                    const wAdv = advances.filter(adv => Number(adv.workerId) === Number(w.id));
                     const advTotal = wAdv.reduce((sum, adv) => sum + adv.amount, 0);
 
                     const net = earned - advTotal;
@@ -734,7 +956,7 @@
 
                     tbody.innerHTML += `
                         <tr>
-                            <td><strong>${w.name}</strong></td>
+                            <td><button type="button" class="worker-link-btn" onclick="openWorkerProfile(${w.id})">${w.name}</button></td>
                             <td>${w.wage.toLocaleString()} ج.م</td>
                             <td>${nw.toLocaleString()} ج.م</td>
                             <td>${daysCount} يوم</td>
@@ -754,6 +976,15 @@
         }
 
         // --- تصدير Excel (CSV) ---
+        function downloadCSV(rows, filename) {
+            const csvContent = '\uFEFF' + rows.map(r => r.map(cell => `"${String(cell).replace(/"/g, '""')}"`).join(',')).join('\n');
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = filename;
+            link.click();
+        }
+
         function exportWagesCSV(type) {
             let rows = [];
             let filename = '';
@@ -762,11 +993,11 @@
                 rows.push(['اسم العامل', 'سعر اليومية (ج.م)', 'سعر السهرة (ج.م)', 'أيام الحضور', 'عدد السهرات', 'إجمالي المستحق (ج.م)', 'إجمالي السلف (ج.م)', 'الصافي المتبقي (ج.م)']);
                 workers.forEach(w => {
                     const nw = parseFloat(w.nightWage) || 0;
-                    const wAtt = attendance.filter(a => a.workerId === w.id);
+                    const wAtt = attendance.filter(a => Number(a.workerId) === Number(w.id));
                     const daysCount = wAtt.reduce((sum, a) => sum + getDayFactor(a.status), 0);
                     const nightsCount = wAtt.reduce((sum, a) => sum + getNightCount(a.status), 0);
                     const earned = wAtt.reduce((sum, a) => sum + calcEntryAmount(w, a.status), 0);
-                    const advTotal = advances.filter(adv => adv.workerId === w.id).reduce((sum, adv) => sum + adv.amount, 0);
+                    const advTotal = advances.filter(adv => Number(adv.workerId) === Number(w.id)).reduce((sum, adv) => sum + adv.amount, 0);
                     const net = earned - advTotal;
                     rows.push([w.name, w.wage, nw, daysCount, nightsCount, earned, advTotal, net]);
                 });
@@ -790,12 +1021,50 @@
                 filename = `سجل_السلف_${today}.csv`;
             }
 
-            const csvContent = '\uFEFF' + rows.map(r => r.map(cell => `"${String(cell).replace(/"/g, '""')}"`).join(',')).join('\n');
-            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
-            const link = document.createElement('a');
-            link.href = URL.createObjectURL(blob);
-            link.download = filename;
-            link.click();
+            downloadCSV(rows, filename);
+        }
+
+        function exportSingleWorkerCSV() {
+            const w = getWorker(selectedWorkerId);
+            if (!w) return;
+
+            const nw = parseFloat(w.nightWage) || 0;
+            const wAtt = attendance.filter(a => Number(a.workerId) === Number(w.id));
+            const wAdv = advances.filter(adv => Number(adv.workerId) === Number(w.id));
+
+            const daysCount = wAtt.reduce((sum, a) => sum + getDayFactor(a.status), 0);
+            const nightsCount = wAtt.reduce((sum, a) => sum + getNightCount(a.status), 0);
+            const earned = wAtt.reduce((sum, a) => sum + calcEntryAmount(w, a.status), 0);
+            const advTotal = wAdv.reduce((sum, adv) => sum + adv.amount, 0);
+            const net = earned - advTotal;
+
+            const rows = [
+                ['اسم العامل', w.name],
+                ['سعر اليومية (ج.م)', w.wage],
+                ['سعر السهرة (ج.م)', nw],
+                ['أيام الحضور', daysCount],
+                ['عدد السهرات', nightsCount],
+                ['إجمالي المستحق (ج.م)', earned],
+                ['إجمالي السلف (ج.م)', advTotal],
+                ['الصافي المتبقي (ج.م)', net],
+                [],
+                ['سجل اليوميات والسهرات'],
+                ['التاريخ', 'يومية', 'قيمة المستحق (ج.م)', 'ملاحظة']
+            ];
+
+            wAtt.forEach(a => {
+                rows.push([a.date, getStatusText(a.status), calcEntryAmount(w, a.status), a.note || '']);
+            });
+
+            rows.push([]);
+            rows.push(['سجل السلف']);
+            rows.push(['التاريخ', 'المبلغ (ج.م)', 'ملاحظة']);
+
+            wAdv.forEach(adv => {
+                rows.push([adv.date, adv.amount, adv.note || '']);
+            });
+
+            downloadCSV(rows, `كشف_${w.name}_${today}.csv`);
         }
 
         function refreshAll() {
@@ -804,6 +1073,7 @@
             renderAttendance();
             renderAdvances();
             renderSummary();
+            renderWorkerProfile();
             filterWorkerTables();
         }
 
