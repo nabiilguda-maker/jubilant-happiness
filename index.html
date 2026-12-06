@@ -6,7 +6,7 @@
     <link rel="icon" type="image/png" sizes="192x192" href="./icon-gp.png?v=6">
     <link rel="apple-touch-icon" href="./icon-gp.png?v=6">
     <meta name="theme-color" content="#1e3a8a">
-    <title>نظام تسجيل اليوميات والسُلف</title>
+    <title>GENERAL BUILDING - جنرال بيلدينج</title>
     <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
     <style>
         :root {
@@ -41,6 +41,47 @@
             color: #fff;
             padding: 1rem 1.5rem;
             text-align: center;
+        }
+
+        .brand-header {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .brand-logo {
+            height: 48px;
+            width: auto;
+            background: #fff;
+            padding: 4px 8px;
+            border-radius: 8px;
+            object-fit: contain;
+        }
+
+        .brand-titles {
+            text-align: center;
+            line-height: 1.25;
+        }
+
+        .brand-en {
+            margin: 0;
+            font-size: 1.45rem;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            color: #ffffff;
+        }
+
+        .brand-en .accent-yellow {
+            color: #facc15;
+        }
+
+        .brand-ar {
+            margin-top: 3px;
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #e2e8f0;
         }
 
         nav {
@@ -258,17 +299,20 @@
 <body>
 
     <header>
-        <div style="display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap;">
-            <img src="./icon-gp.png?v=6" alt="شعار النظام" style="height: 44px; width: auto; background: #fff; padding: 4px 8px; border-radius: 8px; object-fit: contain;">
-            <h1 style="margin: 0;">نظام تسجيل اليوميات والسُلف</h1>
+        <div class="brand-header">
+            <img src="./icon-gp.png?v=6" alt="GENERAL BUILDING" class="brand-logo">
+            <div class="brand-titles">
+                <h1 class="brand-en" dir="ltr"><span class="accent-yellow">GENERAL</span> BUILDING</h1>
+                <div class="brand-ar">جنرال بيلدينج</div>
+            </div>
         </div>
     </header>
 
     <nav>
-        <button id="nav-summary" class="active" onclick="showSection('summary', this)">حسابات العمال</button>
+        <button id="nav-summary" class="active" onclick="showSection('summary', this)">حسابات العاملين</button>
         <button id="nav-attendance" onclick="showSection('attendance', this)">الحضور واليومية</button>
         <button id="nav-advances" onclick="showSection('advances', this)">السُلف</button>
-        <button id="nav-workers" onclick="showSection('workers', this)">العمال والأسعار</button>
+        <button id="nav-workers" onclick="showSection('workers', this)">العاملين والأسعار</button>
         <button id="nav-workerProfile" onclick="openFirstWorkerProfile()">صفحة عامل</button>
     </nav>
 
@@ -292,12 +336,12 @@
     </div>
 
     <div class="container">
-        <!-- 1. ملخص حسابات العمال -->
+        <!-- 1. ملخص حسابات العاملين -->
         <div id="summary" class="section active">
             <div id="summaryCaptureArea" class="capture-box">
                 <div class="stats-grid">
                     <div class="stat-card">
-                        <h3>إجمالي المستحق للعمال</h3>
+                        <h3>إجمالي المستحق للعاملين</h3>
                         <p id="totalEarned">0 ج.م</p>
                     </div>
                     <div class="stat-card">
@@ -305,15 +349,15 @@
                         <p id="totalAdvances">0 ج.م</p>
                     </div>
                     <div class="stat-card">
-                        <h3>الصافي المتبقي للعمال</h3>
+                        <h3>الصافي المتبقي للعاملين</h3>
                         <p id="totalNet">0 ج.م</p>
                     </div>
                 </div>
 
                 <div class="card" style="margin-bottom: 0;">
                     <div class="card-header">
-                        <h2>كشف حساب العمال (اضغط على اسم العامل لفتح صفحته)</h2>
-                        <button type="button" class="btn btn-success" onclick="saveElementAsImage('summaryCaptureArea', `كشف_حساب_العمال_${today}.png`)">حفظ كصورة</button>
+                        <h2>كشف حساب العاملين (اضغط على اسم العامل لفتح صفحته)</h2>
+                        <button type="button" class="btn btn-success" onclick="saveElementAsImage('summaryCaptureArea', `كشف_حساب_العاملين_${today}.png`)">حفظ كصورة</button>
                     </div>
                     <div class="table-responsive">
                         <table>
@@ -445,7 +489,7 @@
             </div>
         </div>
 
-        <!-- 4. العمال والأسعار -->
+        <!-- 4. العاملين والأسعار -->
         <div id="workers" class="section">
             <div class="card">
                 <h2>إضافة عامل وتحديد سعر اليومية وسعر السهرة</h2>
@@ -469,7 +513,7 @@
             </div>
 
             <div class="card">
-                <h2>قائمة العمال وأسعار اليوميات والسهرات</h2>
+                <h2>قائمة العاملين وأسعار اليوميات والسهرات</h2>
                 <div class="table-responsive">
                     <table>
                         <thead>
@@ -491,12 +535,12 @@
             <div class="card">
                 <div class="card-header">
                     <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
-                        <h2 id="profileHeaderTitle" style="margin: 0;">صفحة العامل</h2>
+                        <h2 id="profileHeaderTitle" style="margin: 0;">صفحة عامل</h2>
                         <select id="profileWorkerSelect" onchange="selectWorkerProfile(this.value)" style="min-width: 180px;"></select>
                     </div>
                     <div style="display: flex; gap: 8px; flex-wrap: wrap;">
                         <button type="button" class="btn btn-success" onclick="saveSingleWorkerImage()">حفظ صفحة العامل كصورة</button>
-                        <button type="button" class="btn btn-secondary" onclick="showSection('summary', document.getElementById('nav-summary'))">العودة لحسابات العمال</button>
+                        <button type="button" class="btn btn-secondary" onclick="showSection('summary', document.getElementById('nav-summary'))">العودة لحسابات العاملين</button>
                     </div>
                 </div>
                 <p id="profileRatesInfo" style="color: var(--muted); font-size: 0.95rem;"></p>
@@ -631,7 +675,7 @@
 
         function openFirstWorkerProfile() {
             if (workers.length === 0) {
-                alert('أضف عاملاً أولاً من تبويب "العمال والأسعار".');
+                alert('أضف عاملاً أولاً من تبويب "العاملين والأسعار".');
                 return;
             }
             if (!selectedWorkerId || !getWorker(selectedWorkerId)) {
@@ -645,7 +689,7 @@
             renderWorkerProfile();
         }
 
-        // --- العمال ---
+        // --- العاملين ---
         function addWorker(e) {
             e.preventDefault();
             const name = document.getElementById('wName').value.trim();
@@ -708,7 +752,7 @@
             if (profileSelect) {
                 profileSelect.innerHTML = '';
                 if (workers.length === 0) {
-                    profileSelect.innerHTML = '<option value="">لا يوجد عمال</option>';
+                    profileSelect.innerHTML = '<option value="">لا يوجد عاملين</option>';
                 } else {
                     workers.forEach(w => {
                         profileSelect.innerHTML += `<option value="${w.id}">${w.name}</option>`;
@@ -727,7 +771,7 @@
             const tbody = document.getElementById('workersBody');
             tbody.innerHTML = '';
             if (workers.length === 0) {
-                tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;">لا يوجد عمال مسجلون بعد</td></tr>';
+                tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;">لا يوجد عاملين مسجلين بعد</td></tr>';
                 return;
             }
             workers.forEach(w => {
@@ -754,7 +798,7 @@
             e.preventDefault();
             const workerId = parseInt(document.getElementById('attWorker').value);
             if (!workerId) {
-                alert('برجاء إضافة عامل أولاً من تبويب العمال والأسعار.');
+                alert('برجاء إضافة عامل أولاً من تبويب العاملين والأسعار.');
                 return;
             }
             const date = document.getElementById('attDate').value;
@@ -815,7 +859,7 @@
             e.preventDefault();
             const workerId = parseInt(document.getElementById('advWorker').value);
             if (!workerId) {
-                alert('برجاء إضافة عامل أولاً من تبويب العمال والأسعار.');
+                alert('برجاء إضافة عامل أولاً من تبويب العاملين والأسعار.');
                 return;
             }
             const amount = parseFloat(document.getElementById('advAmount').value);
@@ -872,7 +916,7 @@
             const advBody = document.getElementById('pAdvancesBody');
 
             if (!w) {
-                document.getElementById('profileHeaderTitle').innerText = 'صفحة العامل';
+                document.getElementById('profileHeaderTitle').innerText = 'صفحة عامل';
                 document.getElementById('profileRatesInfo').innerText = 'لا يوجد عامل محدد حالياً.';
                 document.getElementById('captureWorkerTitle').innerText = 'كشف حساب العامل';
                 document.getElementById('captureWorkerSubtitle').innerText = '';
@@ -888,7 +932,7 @@
 
             const nw = parseFloat(w.nightWage) || 0;
             const ratesText = `سعر اليومية: ${w.wage.toLocaleString()} ج.م  |  سعر السهرة: ${nw.toLocaleString()} ج.م  |  تاريخ الكشف: ${today}`;
-            document.getElementById('profileHeaderTitle').innerText = `صفحة العامل: ${w.name}`;
+            document.getElementById('profileHeaderTitle').innerText = `صفحة عامل: ${w.name}`;
             document.getElementById('profileRatesInfo').innerText = ratesText;
             document.getElementById('captureWorkerTitle').innerText = `كشف حساب العامل: ${w.name}`;
             document.getElementById('captureWorkerSubtitle').innerText = ratesText;
@@ -961,7 +1005,7 @@
             let grandAdvances = 0;
 
             if (workers.length === 0) {
-                tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;">أضف عمالاً من تبويب "العمال والأسعار" لبدء الحساب</td></tr>';
+                tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;">أضف عاملين من تبويب "العاملين والأسعار" لبدء الحساب</td></tr>';
             } else {
                 workers.forEach(w => {
                     const nw = parseFloat(w.nightWage) || 0;
