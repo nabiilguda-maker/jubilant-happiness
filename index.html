@@ -308,7 +308,7 @@
         <!-- 2. الحضور وتسجيل اليومية -->
         <div id="attendance" class="section">
             <div class="card">
-                <h2>تسجيل نزول اليومية / السهرة</h2>
+                <h2>تسجيل  اليومية / السهرة</h2>
                 <form onsubmit="addAttendance(event)">
                     <div class="form-grid">
                         <div class="form-group">
@@ -499,8 +499,8 @@
         }
 
         function getStatusText(status) {
-            if (status === 'present') return 'نزل (يومية كاملة)';
-            if (status === 'half') return 'نزل (نص يومية)';
+            if (status === 'present') return ' (يومية كاملة)';
+            if (status === 'half') return ' (نص يومية)';
             if (status === 'night') return 'سهرة فقط';
             if (status === 'full_night') return 'يومية + سهرة';
             return 'لم ينزل (غائب)';
