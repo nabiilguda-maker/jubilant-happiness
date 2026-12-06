@@ -1,10 +1,11 @@
-.<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<link rel="icon" type="image/png" sizes="192x192" href="./icon-gp.png?v=6">
-<link rel="apple-touch-icon" href="./icon-gp.png?v=6">
+    <link rel="icon" type="image/png" sizes="192x192" href="./icon-gp.png?v=6">
+    <link rel="apple-touch-icon" href="./icon-gp.png?v=6">
+    <meta name="theme-color" content="#0d1b2a">
     <title>نظام تسجيل اليوميات والسُلف</title>
     <style>
         :root {
@@ -231,10 +232,10 @@
 <body>
 
     <header>
-       <div style="display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap;">
-  <img src="./logo.png.jpeg" alt="ELECTRO POWER" style="height: 44px; width: auto; background: #fff; padding: 4px 8px; border-radius: 8px; object-fit: contain;">
-  <h1 style="margin: 0;">نظام تسجيل اليوميات والسُلف</h1>
-</div>
+        <div style="display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap;">
+            <img src="./icon-gp.png?v=6" alt="شعار النظام" style="height: 44px; width: auto; background: #fff; padding: 4px 8px; border-radius: 8px; object-fit: contain;">
+            <h1 style="margin: 0;">نظام تسجيل اليوميات والسُلف</h1>
+        </div>
     </header>
 
     <nav>
@@ -243,25 +244,26 @@
         <button onclick="showSection('advances', this)">السُلف</button>
         <button onclick="showSection('workers', this)">العمال والأسعار</button>
     </nav>
-    
-<div id="worker-search-bar" style="max-width: 1100px; margin: 14px auto 0; padding: 0 16px;">
-  <div style="display: flex; gap: 8px; align-items: center; background: #fff; padding: 10px 14px; border-radius: 8px; box-shadow: 0 2px 6px rgba(0,0,0,0.06); border: 1px solid #e2e8f0;">
-    <input
-      type="text"
-      id="workerSearchInput"
-      placeholder="ابحث باسم العامل في الجداول (مثال: أحمد، محمد)..."
-      oninput="filterWorkerTables()"
-      style="flex: 1; padding: 8px 12px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 14px; outline: none;"
-    >
-    <button
-      type="button"
-      onclick="clearWorkerSearch()"
-      style="padding: 8px 14px; background: #e2e8f0; color: #1e293b; border: none; border-radius: 6px; cursor: pointer; font-weight: bold;"
-    >
-      مسح
-    </button>
-  </div>
-</div>
+
+    <div id="worker-search-bar" style="max-width: 1100px; margin: 14px auto 0; padding: 0 16px;">
+        <div style="display: flex; gap: 8px; align-items: center; background: #fff; padding: 10px 14px; border-radius: 8px; box-shadow: 0 2px 6px rgba(0,0,0,0.06); border: 1px solid #e2e8f0;">
+            <input
+                type="text"
+                id="workerSearchInput"
+                placeholder="ابحث باسم العامل في الجداول (مثال: أحمد، محمد)..."
+                oninput="filterWorkerTables()"
+                style="flex: 1; padding: 8px 12px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 14px; outline: none;"
+            >
+            <button
+                type="button"
+                onclick="clearWorkerSearch()"
+                style="padding: 8px 14px; background: #e2e8f0; color: #1e293b; border: none; border-radius: 6px; cursor: pointer; font-weight: bold;"
+            >
+                مسح
+            </button>
+        </div>
+    </div>
+
     <div class="container">
         <!-- 1. ملخص حسابات العمال -->
         <div id="summary" class="section active">
@@ -292,7 +294,7 @@
                                 <th>اسم العامل</th>
                                 <th>سعر اليومية</th>
                                 <th>سعر السهرة</th>
-                                <th>أيام النزول</th>
+                                <th>أيام الحضور</th>
                                 <th>عدد السهرات</th>
                                 <th>إجمالي المستحق</th>
                                 <th>إجمالي السُلف</th>
@@ -308,7 +310,7 @@
         <!-- 2. الحضور وتسجيل اليومية -->
         <div id="attendance" class="section">
             <div class="card">
-                <h2>تسجيل  اليومية / السهرة</h2>
+                <h2>تسجيل اليومية / السهرة</h2>
                 <form onsubmit="addAttendance(event)">
                     <div class="form-grid">
                         <div class="form-group">
@@ -320,13 +322,13 @@
                             <input type="date" id="attDate" required>
                         </div>
                         <div class="form-group">
-                            <label> يومية </label>
+                            <label>يومية</label>
                             <select id="attStatus">
-                                <option value="present"> (يومية كاملة)</option>
-                                <option value="half"> (نص يومية)</option>
+                                <option value="present">يومية كاملة</option>
+                                <option value="half">نص يومية</option>
                                 <option value="night">سهرة فقط</option>
                                 <option value="full_night">يومية + سهرة</option>
-                                <option value="absent">لم ينزل (غائب)</option>
+                                <option value="absent">غائب</option>
                             </select>
                         </div>
                         <div class="form-group">
@@ -349,7 +351,7 @@
                             <tr>
                                 <th>التاريخ</th>
                                 <th>العامل</th>
-                                <th>الحالة</th>
+                                <th>يومية</th>
                                 <th>قيمة المستحق</th>
                                 <th>ملاحظة</th>
                                 <th>إجراء</th>
@@ -499,11 +501,11 @@
         }
 
         function getStatusText(status) {
-            if (status === 'present') return ' (يومية كاملة)';
-            if (status === 'half') return ' (نص يومية)';
+            if (status === 'present') return 'يومية كاملة';
+            if (status === 'half') return 'نص يومية';
             if (status === 'night') return 'سهرة فقط';
             if (status === 'full_night') return 'يومية + سهرة';
-            return 'لم ينزل (غائب)';
+            return 'غائب';
         }
 
         // --- العمال ---
@@ -757,7 +759,7 @@
             let filename = '';
 
             if (type === 'summary') {
-                rows.push(['اسم العامل', 'سعر اليومية (ج.م)', 'سعر السهرة (ج.م)', 'أيام النزول', 'عدد السهرات', 'إجمالي المستحق (ج.م)', 'إجمالي السلف (ج.م)', 'الصافي المتبقي (ج.م)']);
+                rows.push(['اسم العامل', 'سعر اليومية (ج.م)', 'سعر السهرة (ج.م)', 'أيام الحضور', 'عدد السهرات', 'إجمالي المستحق (ج.م)', 'إجمالي السلف (ج.م)', 'الصافي المتبقي (ج.م)']);
                 workers.forEach(w => {
                     const nw = parseFloat(w.nightWage) || 0;
                     const wAtt = attendance.filter(a => a.workerId === w.id);
@@ -770,7 +772,7 @@
                 });
                 filename = `كشف_حساب_العمال_${today}.csv`;
             } else if (type === 'attendance') {
-                rows.push(['التاريخ', 'العامل', 'الحالة', 'قيمة المستحق (ج.م)', 'ملاحظة']);
+                rows.push(['التاريخ', 'العامل', 'يومية', 'قيمة المستحق (ج.م)', 'ملاحظة']);
                 attendance.forEach(a => {
                     const w = getWorker(a.workerId);
                     const wName = w ? w.name : 'عامل محذوف';
@@ -802,66 +804,60 @@
             renderAttendance();
             renderAdvances();
             renderSummary();
+            filterWorkerTables();
         }
 
         refreshAll();
     </script>
+
     <script>
-  function filterWorkerTables() {
-    const input = document.getElementById("workerSearchInput");
-    if (!input) return;
+        function filterWorkerTables() {
+            const input = document.getElementById("workerSearchInput");
+            if (!input) return;
 
-    const query = input.value.trim().toLowerCase();
-    const tables = document.querySelectorAll("table");
+            const query = input.value.trim().toLowerCase();
+            const tables = document.querySelectorAll("table");
 
-    tables.forEach((table) => {
-      const section = table.closest(".section");
-      if (section && !section.classList.contains("active")) return;
+            tables.forEach((table) => {
+                const section = table.closest(".section");
+                if (section && !section.classList.contains("active")) return;
 
-      const rows = table.querySelectorAll("tbody tr");
-      rows.forEach((row) => {
-        const cells = row.querySelectorAll("td");
-        if (cells.length === 0) return;
+                const rows = table.querySelectorAll("tbody tr");
+                rows.forEach((row) => {
+                    const cells = row.querySelectorAll("td");
+                    if (cells.length === 0) return;
 
-        const rowText = row.textContent.toLowerCase();
-        const isEmptyPlaceholder =
-          cells.length === 1 && cells[0].hasAttribute("colspan");
+                    const rowText = row.textContent.toLowerCase();
+                    const isEmptyPlaceholder =
+                        cells.length === 1 && cells[0].hasAttribute("colspan");
 
-        if (isEmptyPlaceholder) {
-          row.style.display = "";
-          return;
+                    if (isEmptyPlaceholder) {
+                        row.style.display = "";
+                        return;
+                    }
+
+                    if (!query || rowText.includes(query)) {
+                        row.style.display = "";
+                    } else {
+                        row.style.display = "none";
+                    }
+                });
+            });
         }
 
-        if (!query || rowText.includes(query)) {
-          row.style.display = "";
-        } else {
-          row.style.display = "none";
+        function clearWorkerSearch() {
+            const input = document.getElementById("workerSearchInput");
+            if (!input) return;
+            input.value = "";
+            filterWorkerTables();
+            input.focus();
         }
-      });
-    });
-  }
 
-  function clearWorkerSearch() {
-    const input = document.getElementById("workerSearchInput");
-    if (!input) return;
-    input.value = "";
-    filterWorkerTables();
-    input.focus();
-  }
-
-  document.addEventListener("click", function (e) {
-    if (e.target.closest("nav button")) {
-      setTimeout(filterWorkerTables, 50);
-    }
-  });
-
-  if (typeof refreshAll === "function") {
-    const originalRefreshAll = refreshAll;
-    refreshAll = function () {
-      originalRefreshAll();
-      setTimeout(filterWorkerTables, 30);
-    };
-  }
-</script>
+        document.addEventListener("click", function (e) {
+            if (e.target.closest("nav button")) {
+                setTimeout(filterWorkerTables, 0);
+            }
+        });
+    </script>
 </body>
 </html>
