@@ -36,6 +36,85 @@
             line-height: 1.6;
         }
 
+        /* العلامة المائية الشفافة على الشاشة */
+        .watermark-overlay {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            z-index: 9999;
+            opacity: 0.08;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            user-select: none;
+        }
+
+        .watermark-overlay img {
+            width: 240px;
+            max-width: 60vw;
+            height: auto;
+            margin-bottom: 8px;
+        }
+
+        .watermark-overlay .wm-en {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: #1e3a8a;
+            letter-spacing: 1px;
+        }
+
+        .watermark-overlay .wm-ar {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #1e3a8a;
+        }
+
+        /* العلامة المائية داخل الصورة المحفوظة PNG */
+        .capture-box {
+            position: relative;
+            background: var(--bg);
+            padding: 12px;
+            border-radius: 8px;
+        }
+
+        .capture-watermark {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            z-index: 50;
+            opacity: 0.10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .capture-watermark img {
+            width: 220px;
+            height: auto;
+            margin-bottom: 6px;
+        }
+
+        .capture-watermark .wm-en {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: #1e3a8a;
+            letter-spacing: 1px;
+        }
+
+        .capture-watermark .wm-ar {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #1e3a8a;
+        }
+
         header {
             background-color: var(--primary);
             color: #fff;
@@ -288,15 +367,16 @@
 
         .positive { color: var(--success); font-weight: bold; }
         .negative { color: var(--danger); font-weight: bold; }
-
-        .capture-box {
-            background: var(--bg);
-            padding: 12px;
-            border-radius: 8px;
-        }
     </style>
 </head>
 <body>
+
+    <!-- العلامة المائية الشفافة على كل صفحات التطبيق -->
+    <div class="watermark-overlay">
+        <img src="./icon-gp.png?v=6" alt="GENERAL BUILDING">
+        <div class="wm-en" dir="ltr">GENERAL BUILDING</div>
+        <div class="wm-ar">جنرال بيلدينج</div>
+    </div>
 
     <header>
         <div class="brand-header">
@@ -1044,7 +1124,7 @@
             document.getElementById('totalNet').innerText = grandNet.toLocaleString() + ' ج.م';
         }
 
-        // --- حفظ كصورة (PNG) ---
+        // --- حفظ كصورة (PNG) مع تضمين العلامة المائية ---
         async function saveElementAsImage(elementId, filename) {
             const el = document.getElementById(elementId);
             if (!el || typeof html2canvas !== 'function') {
@@ -1059,6 +1139,16 @@
                 btn.style.display = 'none';
             });
 
+            // إضافة العلامة المائية مؤقتاً داخل العنصر الملتقط لتظهر في الصورة
+            const wm = document.createElement('div');
+            wm.className = 'capture-watermark';
+            wm.innerHTML = `
+                <img src="./icon-gp.png?v=6" alt="GENERAL BUILDING">
+                <div class="wm-en" dir="ltr">GENERAL BUILDING</div>
+                <div class="wm-ar">جنرال بيلدينج</div>
+            `;
+            el.appendChild(wm);
+
             try {
                 const canvas = await html2canvas(el, {
                     scale: 2,
@@ -1072,6 +1162,7 @@
             } catch (err) {
                 alert('حدث خطأ أثناء حفظ الصورة، حاول مرة أخرى.');
             } finally {
+                if (wm.parentNode) wm.parentNode.removeChild(wm);
                 hiddenBtns.forEach((btn, idx) => {
                     btn.style.display = prevDisplays[idx];
                 });
